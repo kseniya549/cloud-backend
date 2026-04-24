@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    #context-path: /cloud
+
+app:
+  file-storage-path: ./data/files
+  cors:
+    allowed-origins: http://localhost:8080,http://localhost:8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cloud_db
+    username: postgres
+    password: love
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
